@@ -1,0 +1,5 @@
+# Local staging directory used by the Pages deploy workflow
+_site/
+
+# OS noise
+.DS_Store
