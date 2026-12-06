@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="co">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>curinga.corsica — Situ in custruzzione</title>
+  <meta name="description" content="www.curinga.corsica — Situ in custruzzione. Site en construction. Site under construction.">
+  <meta property="og:title" content="www.curinga.corsica">
+  <meta property="og:description" content="Situ in custruzzione — Site en construction — Site under construction">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="noindex">
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --ink: #2b2620;
+      --muted: #7a6f5f;
+      --accent: #b3502e;
+      --card: #fffdf8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      justify-content: flex-end;
+      padding: 1.25rem 1.5rem;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 0.5rem;
+      border: 1px solid #ddd2bd;
+      border-radius: 999px;
+      padding: 0.25rem;
+      background: var(--card);
+    }
+    .lang-switch button {
+      font-family: inherit;
+      font-size: 0.85rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-switch button:hover { color: var(--ink); }
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #e7dcc6;
+      border-radius: 1.25rem;
+      box-shadow: 0 12px 40px rgba(43, 38, 32, 0.08);
+      padding: 3.5rem 3rem;
+      max-width: 34rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      font-weight: normal;
+      margin-bottom: 1rem;
+    }
+    h1 .domain {
+      color: var(--accent);
+      font-style: italic;
+    }
+    p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    .divider {
+      width: 3.5rem;
+      height: 2px;
+      background: var(--accent);
+      margin: 1.5rem auto 0;
+      opacity: 0.6;
+    }
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="lang-switch" aria-label="Language / Lingua / Langue">
+      <button type="button" data-lang="co" aria-pressed="true">Corsu</button>
+      <button type="button" data-lang="fr" aria-pressed="false">Français</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1><span class="domain">www.curinga.corsica</span><br><span data-i18n="heading">Situ in custruzzione</span></h1>
+      <p data-i18n="message">Semu à travaglià nant'à stu situ. Ci vole à vultà prestu !</p>
+      <div class="divider"></div>
+    </div>
+  </main>
+
+  <footer data-i18n="footer">© curinga.corsica</footer>
+
+  <script>
+    (function () {
+      var translations = {
+        co: {
+          heading: 'Situ in custruzzione',
+          message: 'Semu à travaglià nant’à stu situ. Ci vole à vultà prestu !',
+          footer: '© curinga.corsica',
+          title: 'curinga.corsica — Situ in custruzzione',
+          navLabel: 'Lingua'
+        },
+        fr: {
+          heading: 'Site en construction',
+          message: 'Nous travaillons sur ce site. Revenez bientôt !',
+          footer: '© curinga.corsica',
+          title: 'curinga.corsica — Site en construction',
+          navLabel: 'Langue'
+        },
+        en: {
+          heading: 'Site under construction',
+          message: 'We’re working on this site. Please check back soon!',
+          footer: '© curinga.corsica',
+          title: 'curinga.corsica — Site under construction',
+          navLabel: 'Language'
+        }
+      };
+
+      var DEFAULT_LANG = 'co';
+      var buttons = document.querySelectorAll('.lang-switch button');
+
+      function setLang(lang) {
+        if (!translations[lang]) lang = DEFAULT_LANG;
+        var t = translations[lang];
+        document.documentElement.lang = lang;
+        document.title = t.title;
+        document.querySelector('[data-i18n="heading"]').textContent = t.heading;
+        document.querySelector('[data-i18n="message"]').textContent = t.message;
+        document.querySelector('[data-i18n="footer"]').textContent = t.footer;
+        document.querySelector('.lang-switch').setAttribute('aria-label', t.navLabel);
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+        });
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+      }
+
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      setLang(saved || DEFAULT_LANG);
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.dataset.lang); });
+      });
+    })();
+  </script>
+</body>
+</html>
