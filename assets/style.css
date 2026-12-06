@@ -24,6 +24,7 @@ header {
   padding: 1.25rem 1.5rem;
 }
 .lang-switch {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -32,7 +33,17 @@ header {
   padding: 0.25rem;
   background: var(--card);
 }
+/* sliding active pill, positioned by script.js */
+.lang-thumb {
+  position: absolute;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+.lang-thumb.no-anim { transition: none; }
 .lang-switch button {
+  position: relative;
+  z-index: 1;
   font-family: inherit;
   font-size: 0.85rem;
   border: none;
@@ -42,11 +53,17 @@ header {
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: color 0.15s ease;
 }
 .lang-switch button:hover { color: var(--ink); }
+/* no-JS fallback: active button gets the accent background directly */
 .lang-switch button[aria-pressed="true"] {
   background: var(--accent);
+  color: #fff;
+}
+/* with JS, the sliding thumb paints the active state instead */
+.lang-switch.js-thumb button[aria-pressed="true"] {
+  background: transparent;
   color: #fff;
 }
 main {
@@ -114,4 +131,5 @@ footer {
 }
 @media (prefers-reduced-motion: reduce) {
   .lang-swap { animation: none; }
+  .lang-thumb { transition: none; }
 }
