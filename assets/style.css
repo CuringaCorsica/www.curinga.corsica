@@ -105,3 +105,13 @@ footer {
   p { font-size: 1rem; }
   .lang-switch button { font-size: 0.8rem; padding: 0.3rem 0.7rem; }
 }
+
+/* Locale-change animation: script.js adds .lang-swap to [data-i18n] elements */
+.lang-swap { animation: langSwap 0.35s ease-out both; }
+@keyframes langSwap {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-swap { animation: none; }
+}

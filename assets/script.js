@@ -25,8 +25,18 @@
 
   var DEFAULT_LANG = 'co';
   var buttons = document.querySelectorAll('.lang-switch button');
+  var animatedEls = document.querySelectorAll('[data-i18n]');
 
-  function setLang(lang) {
+  function replaySwap() {
+    animatedEls.forEach(function (el, i) {
+      el.classList.remove('lang-swap');
+      void el.offsetWidth; /* force reflow so the animation restarts */
+      el.style.animationDelay = (i * 60) + 'ms'; /* small stagger */
+      el.classList.add('lang-swap');
+    });
+  }
+
+  function setLang(lang, animate) {
     if (!translations[lang]) lang = DEFAULT_LANG;
     var t = translations[lang];
     document.documentElement.lang = lang;
@@ -39,13 +49,14 @@
       b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
     });
     try { localStorage.setItem('lang', lang); } catch (e) {}
+    if (animate) replaySwap();
   }
 
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
-  setLang(saved || DEFAULT_LANG);
+  setLang(saved || DEFAULT_LANG, false); /* no animation on initial load */
 
   buttons.forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+    b.addEventListener('click', function () { setLang(b.dataset.lang, true); });
   });
 })();
