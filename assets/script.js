@@ -1,7 +1,10 @@
 // Language switcher for www.curinga.corsica.
-// Loaded with <script type="module">, so top-level declarations are module-scoped
-// and no IIFE wrapper is needed.
+// Loaded as a classic script with `defer`; the block below scopes all
+// declarations, so no IIFE is needed and nothing leaks to the global scope.
+// (A classic script is used instead of type="module" so the page also works
+// when opened directly from disk via file://, where modules are blocked.)
 
+{
 const translations = {
   co: {
     langName: 'Corsu',
@@ -118,3 +121,4 @@ try { saved = localStorage.getItem('lang'); } catch (e) { /* private mode */ }
 setLang(saved || DEFAULT_LANG);
 void thumb.offsetWidth;
 thumb.classList.remove('no-anim'); // enable the slide transition from now on
+}
