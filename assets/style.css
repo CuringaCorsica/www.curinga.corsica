@@ -41,6 +41,7 @@ header {
   transition: color 0.15s ease;
 }
 .lang-toggle:hover { color: var(--ink); }
+.globe { flex-shrink: 0; display: block; }
 .chevron { transition: transform 0.2s ease; }
 .lang-select.open .chevron { transform: rotate(180deg); }
 .lang-menu {
