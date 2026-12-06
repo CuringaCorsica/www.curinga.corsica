@@ -12,8 +12,8 @@ The family website for the **curinga.corsica** domain. For now it is a single
 
 ## How it works
 
-The site is a single static file, `index.html` — no build step, no
-dependencies. It is deployed to **GitHub Pages** by the
+The site is static — `index.html` plus `assets/style.css` and
+`assets/script.js` — no build step, no dependencies. It is deployed to **GitHub Pages** by the
 [`Deploy site to GitHub Pages`](.github/workflows/deploy.yml) workflow, which
 runs on every push to `main` (or manually via *workflow_dispatch*):
 
@@ -29,7 +29,10 @@ the HTTPS certificate automatically (Enforce HTTPS in *Settings → Pages*).
 ## Repository layout
 
 ```
-├── index.html                  # the whole site (HTML + CSS + JS, trilingual)
+├── index.html                  # page markup; text switched via data-i18n attributes
+├── assets/
+│   ├── style.css               # styles
+│   └── script.js               # i18n strings + language switcher
 ├── CNAME                       # custom domain for GitHub Pages
 ├── .github/workflows/deploy.yml # Pages deployment workflow
 ├── README.md                   # this file (not deployed)
@@ -51,7 +54,7 @@ python3 -m http.server 8000
 
 ## Editing the page
 
-All text lives in the `translations` object in `index.html` — one entry per
-language (`co`, `fr`, `en`) with `heading`, `message`, `footer`, `title` and
-`navLabel` keys. Corsican (`co`) is the default. Commit to `main` and push;
+All text lives in the `translations` object in `assets/script.js` — one entry
+per language (`co`, `fr`, `en`) with `heading`, `message`, `footer`, `title`
+and `navLabel` keys. Corsican (`co`) is the default. Commit to `main` and push;
 the site redeploys automatically.
