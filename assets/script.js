@@ -47,11 +47,14 @@ thumb.setAttribute('aria-hidden', 'true');
 menu.insertBefore(thumb, menu.firstChild);
 menu.classList.add('js-thumb');
 
+let thumbSized = false;
+
 function moveThumb(btn) {
-  thumb.style.left = '0.25rem'; // menu padding
+  thumb.style.left = btn.offsetLeft + 'px';
   thumb.style.top = btn.offsetTop + 'px';
   thumb.style.width = btn.offsetWidth + 'px';
   thumb.style.height = btn.offsetHeight + 'px';
+  thumbSized = true;
 }
 
 // Subtle fade/lift on the translated elements when the locale changes.
@@ -82,7 +85,7 @@ function setLang(lang, { animate = false } = {}) {
   options.forEach((opt) => {
     const selected = opt.dataset.lang === lang;
     opt.setAttribute('aria-selected', selected ? 'true' : 'false');
-    if (selected) moveThumb(opt);
+    if (selected && !menu.hidden) moveThumb(opt); // hidden menu => zero measurements
   });
 
   try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ }
@@ -93,6 +96,19 @@ function openMenu(open) {
   menu.hidden = !open;
   toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   langSelect.classList.toggle('open', open);
+  if (open) {
+    // measure now that the menu is visible; skip the slide on the very first sizing
+    const active = menu.querySelector('[aria-selected="true"]');
+    if (active) {
+      const animate = thumbSized;
+      if (!animate) thumb.classList.add('no-anim');
+      moveThumb(active);
+      if (!animate) {
+        void thumb.offsetWidth;
+        thumb.classList.remove('no-anim');
+      }
+    }
+  }
 }
 
 toggle.addEventListener('click', () => openMenu(menu.hidden));
@@ -112,7 +128,7 @@ document.addEventListener('keydown', (e) => {
 });
 window.addEventListener('resize', () => {
   const active = menu.querySelector('[aria-selected="true"]');
-  if (active) moveThumb(active);
+  if (active && !menu.hidden) moveThumb(active);
 });
 
 // Initial locale: saved choice, else the default (Corsican). No animation on load.
