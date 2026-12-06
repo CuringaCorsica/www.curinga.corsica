@@ -36,12 +36,13 @@ the HTTPS certificate automatically (Enforce HTTPS in *Settings → Pages*).
 ├── CNAME                       # custom domain for GitHub Pages
 ├── .github/workflows/deploy.yml # Pages deployment workflow
 ├── README.md                   # this file (not deployed)
+├── CONTRIBUTING.md             # how to edit the site (not deployed)
 ├── LICENSE                     # MIT (not deployed)
 └── .gitignore
 ```
 
-Repo-only files (`README.md`, `LICENSE`, `.gitignore`) are excluded from the
-deployed artifact by the workflow's staging step.
+Repo-only files (`README.md`, `CONTRIBUTING.md`, `LICENSE`, `.gitignore`) are
+excluded from the deployed artifact by the workflow's staging step.
 
 ## Run locally
 
@@ -58,3 +59,9 @@ All text lives in the `translations` object in `assets/script.js` — one entry
 per language (`co`, `fr`, `en`) with `heading`, `message`, `footer`, `title`
 and `navLabel` keys. Corsican (`co`) is the default. Commit to `main` and push;
 the site redeploys automatically.
+
+## Contributing
+
+See [**CONTRIBUTING.md**](CONTRIBUTING.md) for the full guide: how to run the
+site locally, change translations (including adding a new language), edit
+styles, add files, and what happens on deploy.

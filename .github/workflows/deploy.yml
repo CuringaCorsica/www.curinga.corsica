@@ -31,7 +31,8 @@ jobs:
         run: |
           mkdir -p _site
           rsync -a --exclude='.git' --exclude='.github' --exclude='_site' \
-                --exclude='README.md' --exclude='LICENSE' --exclude='.gitignore' ./ _site/
+                --exclude='README.md' --exclude='LICENSE' --exclude='CONTRIBUTING.md' \
+                --exclude='.gitignore' ./ _site/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
