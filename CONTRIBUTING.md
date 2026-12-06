@@ -30,11 +30,15 @@ All visible strings live in the `translations` object at the top of
 
 | key        | used for                                              |
 |------------|-------------------------------------------------------|
+| `langName` | the locale's own name, shown on the selector button (`data-i18n="langName"`) |
 | `heading`  | the big heading (`data-i18n="heading"` in the card)   |
 | `message`  | the paragraph below it (`data-i18n="message"`)        |
 | `footer`   | the footer line (`data-i18n="footer"`)                |
 | `title`    | the browser tab title (`<title>`)                     |
-| `navLabel` | the `aria-label` of the language switcher             |
+| `navLabel` | the `aria-label` of the language selector             |
+
+The `footer` value may contain `{year}`, which is replaced at runtime with the
+current year (so the copyright stays up to date automatically).
 
 - **Corsican (`co`) is the default** — the markup in `index.html` ships with the Corsican text so the page is correct even before JS runs.
 - Keep the markup's default (`lang="co"`) content in sync with the `co` entry in `script.js`.
@@ -42,8 +46,8 @@ All visible strings live in the `translations` object at the top of
 
 ### Adding a new language
 
-1. Add a button in `index.html` inside `.lang-switch`, e.g. `<button type="button" data-lang="it">Italiano</button>`.
-2. Add a matching entry in `translations` in `assets/script.js` with all five keys.
+1. Add an option in `index.html` inside `.lang-menu`, e.g. `<li role="none"><button type="button" role="option" data-lang="it" aria-selected="false">Italiano</button></li>`.
+2. Add a matching entry in `translations` in `assets/script.js` with all six keys.
 
 ### Editing the markup
 

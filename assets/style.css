@@ -23,27 +23,58 @@ header {
   flex-wrap: wrap;
   padding: 1.25rem 1.5rem;
 }
-.lang-switch {
-  position: relative;
+
+/* Locale selector: a single button showing the current locale, expanding to a menu */
+.lang-select { position: relative; }
+.lang-toggle {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: var(--card);
   border: 1px solid #ddd2bd;
   border-radius: 999px;
-  padding: 0.25rem;
-  background: var(--card);
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+  transition: color 0.15s ease;
 }
-/* sliding active pill, positioned by script.js */
+.lang-toggle:hover { color: var(--ink); }
+.chevron { transition: transform 0.2s ease; }
+.lang-select.open .chevron { transform: rotate(180deg); }
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 100%;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid #ddd2bd;
+  border-radius: 0.75rem;
+  padding: 0.25rem;
+  box-shadow: 0 8px 24px rgba(43, 38, 32, 0.12);
+  z-index: 10;
+}
+.lang-menu:not([hidden]) { animation: menuIn 0.18s ease-out; }
+@keyframes menuIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* sliding highlight behind the selected option, positioned by script.js */
 .lang-thumb {
   position: absolute;
   background: var(--accent);
   border-radius: 999px;
-  transition: left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease;
+  transition: top 0.25s ease, height 0.25s ease;
 }
 .lang-thumb.no-anim { transition: none; }
-.lang-switch button {
+.lang-menu button {
   position: relative;
   z-index: 1;
+  display: block;
+  width: 100%;
+  text-align: left;
   font-family: inherit;
   font-size: 0.85rem;
   border: none;
@@ -55,17 +86,18 @@ header {
   white-space: nowrap;
   transition: color 0.15s ease;
 }
-.lang-switch button:hover { color: var(--ink); }
-/* no-JS fallback: active button gets the accent background directly */
-.lang-switch button[aria-pressed="true"] {
+.lang-menu button:hover { color: var(--ink); }
+/* no-JS fallback: selected option gets the accent background directly */
+.lang-menu button[aria-selected="true"] {
   background: var(--accent);
   color: #fff;
 }
-/* with JS, the sliding thumb paints the active state instead */
-.lang-switch.js-thumb button[aria-pressed="true"] {
+/* with JS, the sliding thumb paints the selected state instead */
+.lang-menu.js-thumb button[aria-selected="true"] {
   background: transparent;
   color: #fff;
 }
+
 main {
   flex: 1;
   width: 100%;
@@ -99,6 +131,7 @@ p {
   color: var(--muted);
   font-size: 1.1rem;
   line-height: 1.6;
+  min-height: 3.2em; /* keep card height stable when the message changes length */
 }
 .divider {
   width: 3.5rem;
@@ -120,16 +153,18 @@ footer {
   .card { padding: 2rem 1.25rem; border-radius: 1rem; }
   h1 { font-size: 1.55rem; }
   p { font-size: 1rem; }
-  .lang-switch button { font-size: 0.8rem; padding: 0.3rem 0.7rem; }
+  .lang-toggle, .lang-menu button { font-size: 0.8rem; padding: 0.3rem 0.7rem; }
 }
 
-/* Locale-change animation: script.js adds .lang-swap to [data-i18n] elements */
-.lang-swap { animation: langSwap 0.35s ease-out both; }
+/* Locale-change animation: script.js adds .lang-swap to [data-i18n] elements.
+   Kept subtle (short fade + tiny lift) so switching locale doesn't jump. */
+.lang-swap { animation: langSwap 0.25s ease-out both; }
 @keyframes langSwap {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .lang-swap { animation: none; }
-  .lang-thumb { transition: none; }
+  .lang-menu:not([hidden]) { animation: none; }
+  .lang-thumb, .chevron { transition: none; }
 }

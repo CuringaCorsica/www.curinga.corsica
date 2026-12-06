@@ -13,11 +13,17 @@
 </head>
 <body>
   <header>
-    <nav class="lang-switch" aria-label="Language / Lingua / Langue">
-      <button type="button" data-lang="co" aria-pressed="true">Corsu</button>
-      <button type="button" data-lang="fr" aria-pressed="false">Français</button>
-      <button type="button" data-lang="en" aria-pressed="false">English</button>
-    </nav>
+    <div class="lang-select">
+      <button type="button" class="lang-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Lingua">
+        <span data-i18n="langName">Corsu</span>
+        <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="lang-menu" role="listbox" aria-label="Lingua" hidden>
+        <li role="none"><button type="button" role="option" data-lang="co" aria-selected="true">Corsu</button></li>
+        <li role="none"><button type="button" role="option" data-lang="fr" aria-selected="false">Français</button></li>
+        <li role="none"><button type="button" role="option" data-lang="en" aria-selected="false">English</button></li>
+      </ul>
+    </div>
   </header>
 
   <main>
@@ -28,8 +34,8 @@
     </div>
   </main>
 
-  <footer data-i18n="footer">© curinga.corsica</footer>
+  <footer data-i18n="footer">© 2026 curinga.corsica</footer>
 
-  <script src="assets/script.js" defer></script>
+  <script type="module" src="assets/script.js"></script>
 </body>
 </html>

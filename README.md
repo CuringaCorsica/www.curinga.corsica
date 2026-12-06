@@ -56,8 +56,8 @@ python3 -m http.server 8000
 ## Editing the page
 
 All text lives in the `translations` object in `assets/script.js` — one entry
-per language (`co`, `fr`, `en`) with `heading`, `message`, `footer`, `title`
-and `navLabel` keys. Corsican (`co`) is the default. Commit to `main` and push;
+per language (`co`, `fr`, `en`) with `langName`, `heading`, `message`,
+`footer`, `title` and `navLabel` keys. Corsican (`co`) is the default. Commit to `main` and push;
 the site redeploys automatically.
 
 ## Contributing

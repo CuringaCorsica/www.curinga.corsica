@@ -1,86 +1,120 @@
-(function () {
-  var translations = {
-    co: {
-      heading: 'Situ in custruzzione',
-      message: 'Semu à travaglià nant’à stu situ. Ci vole à vultà prestu !',
-      footer: '© curinga.corsica',
-      title: 'curinga.corsica — Situ in custruzzione',
-      navLabel: 'Lingua'
-    },
-    fr: {
-      heading: 'Site en construction',
-      message: 'Nous travaillons sur ce site. Revenez bientôt !',
-      footer: '© curinga.corsica',
-      title: 'curinga.corsica — Site en construction',
-      navLabel: 'Langue'
-    },
-    en: {
-      heading: 'Site under construction',
-      message: 'We’re working on this site. Please check back soon!',
-      footer: '© curinga.corsica',
-      title: 'curinga.corsica — Site under construction',
-      navLabel: 'Language'
-    }
-  };
+// Language switcher for www.curinga.corsica.
+// Loaded with <script type="module">, so top-level declarations are module-scoped
+// and no IIFE wrapper is needed.
 
-  var DEFAULT_LANG = 'co';
-  var langSwitch = document.querySelector('.lang-switch');
-  var buttons = document.querySelectorAll('.lang-switch button');
-  var animatedEls = document.querySelectorAll('[data-i18n]');
-
-  /* sliding active pill behind the language buttons */
-  var thumb = document.createElement('span');
-  thumb.className = 'lang-thumb no-anim';
-  thumb.setAttribute('aria-hidden', 'true');
-  langSwitch.insertBefore(thumb, langSwitch.firstChild);
-  langSwitch.classList.add('js-thumb');
-
-  function moveThumb(btn) {
-    thumb.style.left = btn.offsetLeft + 'px';
-    thumb.style.top = btn.offsetTop + 'px';
-    thumb.style.width = btn.offsetWidth + 'px';
-    thumb.style.height = btn.offsetHeight + 'px';
+const translations = {
+  co: {
+    langName: 'Corsu',
+    heading: 'Situ in custruzzione',
+    message: 'Semu à travaglià nant’à stu situ. Ci vole à vultà prestu !',
+    footer: '© {year} curinga.corsica',
+    title: 'curinga.corsica — Situ in custruzzione',
+    navLabel: 'Lingua'
+  },
+  fr: {
+    langName: 'Français',
+    heading: 'Site en construction',
+    message: 'Nous travaillons sur ce site. Revenez bientôt !',
+    footer: '© {year} curinga.corsica',
+    title: 'curinga.corsica — Site en construction',
+    navLabel: 'Langue'
+  },
+  en: {
+    langName: 'English',
+    heading: 'Site under construction',
+    message: 'We’re working on this site. Please check back soon!',
+    footer: '© {year} curinga.corsica',
+    title: 'curinga.corsica — Site under construction',
+    navLabel: 'Language'
   }
+};
 
-  window.addEventListener('resize', function () {
-    var active = langSwitch.querySelector('button[aria-pressed="true"]');
-    if (active) moveThumb(active);
+const DEFAULT_LANG = 'co';
+
+const langSelect = document.querySelector('.lang-select');
+const toggle = document.querySelector('.lang-toggle');
+const menu = document.querySelector('.lang-menu');
+const options = [...menu.querySelectorAll('[role="option"]')];
+const animatedEls = [...document.querySelectorAll('[data-i18n]')];
+
+// Sliding highlight behind the selected menu option.
+const thumb = document.createElement('span');
+thumb.className = 'lang-thumb no-anim';
+thumb.setAttribute('aria-hidden', 'true');
+menu.insertBefore(thumb, menu.firstChild);
+menu.classList.add('js-thumb');
+
+function moveThumb(btn) {
+  thumb.style.left = '0.25rem'; // menu padding
+  thumb.style.top = btn.offsetTop + 'px';
+  thumb.style.width = btn.offsetWidth + 'px';
+  thumb.style.height = btn.offsetHeight + 'px';
+}
+
+// Subtle fade/lift on the translated elements when the locale changes.
+function replaySwap() {
+  animatedEls.forEach((el, i) => {
+    el.classList.remove('lang-swap');
+    void el.offsetWidth; // force reflow so the animation restarts
+    el.style.animationDelay = (i * 40) + 'ms';
+    el.classList.add('lang-swap');
+  });
+}
+
+function setLang(lang, { animate = false } = {}) {
+  if (!translations[lang]) lang = DEFAULT_LANG;
+  const t = translations[lang];
+
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelector('[data-i18n="heading"]').textContent = t.heading;
+  document.querySelector('[data-i18n="message"]').textContent = t.message;
+  document.querySelector('[data-i18n="footer"]').textContent =
+    t.footer.replace('{year}', new Date().getFullYear());
+  document.querySelector('[data-i18n="langName"]').textContent = t.langName;
+
+  toggle.setAttribute('aria-label', t.navLabel);
+  menu.setAttribute('aria-label', t.navLabel);
+
+  options.forEach((opt) => {
+    const selected = opt.dataset.lang === lang;
+    opt.setAttribute('aria-selected', selected ? 'true' : 'false');
+    if (selected) moveThumb(opt);
   });
 
-  function replaySwap() {
-    animatedEls.forEach(function (el, i) {
-      el.classList.remove('lang-swap');
-      void el.offsetWidth; /* force reflow so the animation restarts */
-      el.style.animationDelay = (i * 60) + 'ms'; /* small stagger */
-      el.classList.add('lang-swap');
-    });
-  }
+  try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ }
+  if (animate) replaySwap();
+}
 
-  function setLang(lang, animate) {
-    if (!translations[lang]) lang = DEFAULT_LANG;
-    var t = translations[lang];
-    document.documentElement.lang = lang;
-    document.title = t.title;
-    document.querySelector('[data-i18n="heading"]').textContent = t.heading;
-    document.querySelector('[data-i18n="message"]').textContent = t.message;
-    document.querySelector('[data-i18n="footer"]').textContent = t.footer;
-    document.querySelector('.lang-switch').setAttribute('aria-label', t.navLabel);
-    buttons.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
-    });
-    var active = langSwitch.querySelector('button[aria-pressed="true"]');
-    if (active) moveThumb(active); /* slides the pill (no transition yet on first run) */
-    try { localStorage.setItem('lang', lang); } catch (e) {}
-    if (animate) replaySwap();
-  }
+function openMenu(open) {
+  menu.hidden = !open;
+  toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  langSelect.classList.toggle('open', open);
+}
 
-  var saved = null;
-  try { saved = localStorage.getItem('lang'); } catch (e) {}
-  setLang(saved || DEFAULT_LANG, false); /* no animation on initial load */
-  void thumb.offsetWidth;
-  thumb.classList.remove('no-anim'); /* enable the slide transition from now on */
+toggle.addEventListener('click', () => openMenu(menu.hidden));
 
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.dataset.lang, true); });
+options.forEach((opt) => {
+  opt.addEventListener('click', () => {
+    setLang(opt.dataset.lang, { animate: true });
+    openMenu(false);
   });
-})();
+});
+
+document.addEventListener('click', (e) => {
+  if (!langSelect.contains(e.target)) openMenu(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') openMenu(false);
+});
+window.addEventListener('resize', () => {
+  const active = menu.querySelector('[aria-selected="true"]');
+  if (active) moveThumb(active);
+});
+
+// Initial locale: saved choice, else the default (Corsican). No animation on load.
+let saved = null;
+try { saved = localStorage.getItem('lang'); } catch (e) { /* private mode */ }
+setLang(saved || DEFAULT_LANG);
+void thumb.offsetWidth;
+thumb.classList.remove('no-anim'); // enable the slide transition from now on
